@@ -1,0 +1,12 @@
+<article class="card">
+    <img [src]="produto().imageUrl" [alt]="produto().nome"/>
+    <div class="conteudo">
+        <h3 class="titulo">{{ produto().nome }}</h3>
+        <p class="desc">{{ produto().descricao }}</p>
+
+        <div class="linhapreco"></div>
+            <span class="preco">{{ produto().preco ?| currency:'BRL':'symbol': }}</span>
+            <app-quantidade-controle></app-quantidade-controle>
+    </div>
+
+</article>
