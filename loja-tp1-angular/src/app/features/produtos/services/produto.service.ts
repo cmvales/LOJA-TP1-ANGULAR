@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of, delay } from 'rxjs';
 import { LoggerService } from '../../../core/services/logger/logger.service';
 import { Produto } from '../../../model/produto';
@@ -8,34 +8,37 @@ import { Produto } from '../../../model/produto';
 })
 export class ProdutoService {
   private logger = inject(LoggerService);
+
   private readonly listaMock: Produto[] = [
     {
-      id=1,
+      id: 1,   
       nome: 'Teclado Mecânico',
       preco: 1288,
       descricao: 'Switch blue, RGB.',
       imageUrl: 'images/keyboard.jpg',
       promo: true,
-      estado 'novo'
+      estado: 'novo'  
     },
-    { id=2,
+    {
+      id: 2,  
       nome: 'Teclado Mecânico',
       preco: 1288,
       descricao: 'Switch blue, RGB.',
       imageUrl: 'images/keyboard.jpg',
-      estado 'usado'
+      estado: 'usado'  
     },
-    { id=3,
+    {
+      id: 3,   
       nome: 'Teclado Mecânico',
       preco: 1288,
       descricao: 'Switch blue, RGB.',
       imageUrl: 'images/keyboard.jpg',
-      estado 'esgotado'
+      estado: 'esgotado' 
     },
   ];
 
   listar(): Observable<Produto[]> {
     this.logger.info('[ProdutoService] listar()');
     return of(this.listaMock).pipe(delay(250));
-  } 
+  }
 }
