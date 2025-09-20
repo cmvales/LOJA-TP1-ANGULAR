@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Produto } from '../../../model/produto';
 import { CardProduto } from "../card-produto/card-produto";
 import { ProdutoService } from '../services/produto.service'
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lista-produtos',
@@ -13,7 +14,8 @@ import { ProdutoService } from '../services/produto.service'
 })
 export class ListaProdutos {
   private produtoService = inject(ProdutoService);
-
+  private router = inject(Router);
+  
   private produtos = toSignal<Produto[], Produto[]>(this.produtoService.listar(), {initialValue: []})
 
   apenasPromo = signal(false);
@@ -29,6 +31,7 @@ export class ListaProdutos {
   }
 
   onViewProduct(id: number){
-    alert(`Id do produto: ${id}`);
+    this.router.navigate(['/produtos', id]);
+
   }
 }
