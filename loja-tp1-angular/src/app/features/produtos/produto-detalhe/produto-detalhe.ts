@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProdutoService} from '../services/produto.service';
 import { Produto } from '../../../model/produto';
-import { DescontoPipe } from '../../../shared/pipes/desconto/desconto-pipe';
+import { DescontoPipe } from '../../../shared/Pipe/desconto/desconto-pipe';
 import { CurrencyPipe } from '@angular/common';
 
 @Component({

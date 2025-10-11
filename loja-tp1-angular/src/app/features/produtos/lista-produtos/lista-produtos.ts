@@ -5,6 +5,7 @@ import { Produto } from '../../../model/produto';
 import { CardProduto } from "../card-produto/card-produto";
 import { ProdutoService } from '../services/produto.service'
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'lista-produtos',
@@ -15,8 +16,12 @@ import { Router } from '@angular/router';
 export class ListaProdutos {
   private produtoService = inject(ProdutoService);
   private router = inject(Router);
+  loading = signal(true);
   
-  private produtos = toSignal<Produto[], Produto[]>(this.produtoService.listar(), {initialValue: []})
+  private produtos = toSignal<Produto[], Produto[]>
+    (this.produtoService.listar().pipe(finalize(() => this.loading.set(false))), 
+    {initialValue: []}
+  );
 
   apenasPromo = signal(false);
 

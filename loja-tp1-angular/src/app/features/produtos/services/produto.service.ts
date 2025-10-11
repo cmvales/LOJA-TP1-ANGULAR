@@ -1,48 +1,25 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, of, delay } from 'rxjs';
 import { LoggerService } from '../../../core/services/logger/logger.service';
-import { Produto } from '../../../model/produto';
+import { Produto, ProdutoMapper } from '../../../model/produto';
+import { Observable, of, map, catchError, delay} from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProdutoService {
   private logger = inject(LoggerService);
-
-  private readonly listaMock: Produto[] = [
-    {
-      id: 1,   
-      nome: 'Teclado Mecânico',
-      preco: 1288,
-      descricao: 'Switch blue, RGB.',
-      imageUrl: 'images/keyboard.jpg',
-      promo: true,
-      estado: 'novo'  
-    },
-    {
-      id: 2,  
-      nome: 'Teclado Mecânico',
-      preco: 1288,
-      descricao: 'Switch blue, RGB.',
-      imageUrl: 'images/keyboard.jpg',
-      estado: 'usado'  
-    },
-    {
-      id: 3,   
-      nome: 'Teclado Mecânico',
-      preco: 1288,
-      descricao: 'Switch blue, RGB.',
-      imageUrl: 'images/keyboard.jpg',
-      estado: 'esgotado' 
-    },
-  ];
+  http = inject(HttpClient);
 
   listar(): Observable<Produto[]> {
-    this.logger.info('[ProdutoService] listar()');
-    return of(this.listaMock).pipe(delay(1000));
+    this.logger.info('[ProdutoService] - Listando produtos');
+    return this.http.get<any[]>("https://fakestoreapi.com/products").pipe(
+      map(lista => lista.map(json => ProdutoMapper.fromJson(json))),
+      catchError(erro => of ([]))
+    );
   }
 
   getById(id: number): Observable<Produto | undefined> {
-    return of(this.listaMock.find(p => p.id == id));//.pipe(delay(500))
-  }
+    return of();
+}
 }

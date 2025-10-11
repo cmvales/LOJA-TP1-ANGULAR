@@ -1,11 +1,10 @@
-footer{
-    background-color: rgb(105, 216, 120);
-    color: black;
-    text-align: center;
-    padding: 15px;
-    margin-top: 20px;
-    border-top: 1px solid lightgray;
-    bottom: 0px;
-    position: absolute;
-    width: 100%;
+footer {
+  background-color: #42c463;
+  color: #333;
+  padding: 15px;
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #ccc;
+  bottom: 0px;
+  width: 98.83%;
 }

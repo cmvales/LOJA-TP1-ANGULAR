@@ -10,6 +10,12 @@
             }
         </button>
     </header>
+    @if(loading()){
+        <p>Carregando produtos...</p>
+    }
+    @else if (prodExibidos().length === 0) {
+        <p>Nenhum produto encontrado para o filtro atual!!!</p>
+    }
     <div class="grid">
         @for (prod of prodExibidos(); track prod.id) {
             <app-card-produto [produto]="prod" (add)="onAddProduct($event)" (view)="onViewProduct($event)"></app-card-produto>
